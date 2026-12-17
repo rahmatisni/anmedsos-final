@@ -1,1 +1,30 @@
+# --- Rahasia dan sesi login (jangan pernah di-commit) ---
+.env
+.threads-profile/
+
+# --- Dependensi dan lingkungan ---
 node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# --- Hasil `node crawl.js` ---
+
+
+# --- Hasil `python analisis.py` ---
+data/interim/
+data/processed/
+outputs/
+.indobert_tmp/
+*.old.csv
+data/anotasi/sampel_anotasi.csv
+data/anotasi/saran_model.csv
+# Tidak di-ignore karena diisi manual lalu dibaca lagi oleh skrip:
+#   data/anotasi/anotasi_A.xlsx, anotasi_B.xlsx, perbedaan_label.xlsx,
+#   tinjau_pemetaan_aspek.xlsx, baca_ulang_*.xlsx
+
+# --- Berkas sistem ---
+.DS_Store
+Thumbs.db
+desktop.ini
