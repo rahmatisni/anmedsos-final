@@ -404,7 +404,7 @@ def tulis_lembar(df, path, tampilkan_saran):
 
 
 def baca_anotasi(nama):
-    df = pd.read_excel(ANOTASI / f"anotasi_{nama}.xlsx", dtype={"post_id": str})
+    df = pd.read_excel(ANOTASI / f"anotasi_{nama}.xlsx", dtype={"post_id": str}, engine="calamine")
     df["relevan"] = pd.to_numeric(df["relevan"], errors="coerce")
     df["sentimen"] = df["sentimen"].astype(str).str.strip().str.lower().replace({"nan": np.nan, "": np.nan})
     kosong = df["relevan"].isna() | ((df["relevan"] == 1) & df["sentimen"].isna())
@@ -460,7 +460,15 @@ def tahap_label():
     path = ANOTASI / "perbedaan_label.xlsx"
     if not path.exists():
         raise BerhentiDulu("perbedaan_label.xlsx belum dibuat. Jalankan tahap `kappa` dulu.")
-    hd = pd.read_excel(path, dtype={"post_id": str})
+    hd = pd.read_excel(path, dtype={"post_id": str}, engine="calamine")
+    kurang = set(beda["post_id"]) - set(hd["post_id"])
+    lebih = set(hd["post_id"]) - set(beda["post_id"])
+    if kurang or lebih or hd["post_id"].duplicated().any():
+        raise BerhentiDulu(
+            f"TITIK BERHENTI 2: perbedaan_label.xlsx tidak cocok dengan lembar anotasi sekarang "
+            f"({len(kurang)} perbedaan belum ada di lembar, {len(lebih)} baris tidak lagi berbeda). "
+            "Ganti nama berkas itu, jalankan `python3 analisis.py kappa` untuk membuat ulang, isi relevan_akhir "
+            "dan sentimen_akhir, lalu jalankan `python3 analisis.py semua` lagi.")
     hd["relevan"] = pd.to_numeric(hd["relevan_akhir"], errors="coerce")
     hd["sentimen"] = hd["sentimen_akhir"].astype(str).str.strip().str.lower().replace({"nan": np.nan, "": np.nan})
     belum = hd["relevan"].isna() | ((hd["relevan"] == 1) & hd["sentimen"].isna())
@@ -685,12 +693,13 @@ def tahap_indobert():
             return item
 
     baris = []
-    for f in sorted(rel["fold"].unique()):
+    for i, f in enumerate(sorted(rel["fold"].unique())):
         tr, te = rel[rel["fold"] != f], rel[rel["fold"] == f]
         set_seed(A["seed"])
+        # Bobot diunduh sekali di lipatan pertama; lipatan berikutnya dibaca dari cache tanpa akses jaringan.
         model = AutoModelForSequenceClassification.from_pretrained(
-            A["model_indobert"], num_labels=len(lab2id), id2label={v: k for k, v in lab2id.items()}, label2id=lab2id,
-            token=hf_token())
+            A["model_indobert"], id2label={v: k for k, v in lab2id.items()}, label2id=lab2id,
+            token=hf_token(), local_files_only=i > 0)
         args = TrainingArguments(
             output_dir=str(ROOT / ".indobert_tmp"), num_train_epochs=A["epoch"], learning_rate=A["learning_rate"],
             per_device_train_batch_size=A["batch"], per_device_eval_batch_size=64, weight_decay=0.01,
