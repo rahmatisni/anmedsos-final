@@ -13,9 +13,7 @@ __pycache__/
 
 
 # --- Hasil `python analisis.py` ---
-data/interim/
-data/processed/
-outputs/
+
 .indobert_tmp/
 *.old.csv
 data/anotasi/sampel_anotasi.csv
