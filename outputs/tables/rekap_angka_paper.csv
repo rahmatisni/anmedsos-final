@@ -1,20 +1,20 @@
 bagian_paper,indikator,nilai,sumber
-IV.A,unggahan bersih,12826,data/processed/sentimen_final.csv
-IV.A,balasan,6904,data/processed/sentimen_final.csv
+IV.A,unggahan bersih,12057,data/processed/sentimen_final.csv
+IV.A,balasan,6276,data/processed/sentimen_final.csv
 IV.A,tanggal paling awal,2025-04-05,data/processed/sentimen_final.csv
 IV.A,tanggal paling akhir,2026-11-30,data/processed/sentimen_final.csv
 IV.A,unggahan tahun 2025,78,data/processed/sentimen_final.csv
-IV.A,unggahan Oktober-November 2026,7160,data/processed/sentimen_final.csv
+IV.A,unggahan Oktober-November 2026,6544,data/processed/sentimen_final.csv
 III.B,jumlah kata kunci,24,data/raw/log_crawling.csv
 III.B,waktu crawling (UTC),2026-12-14T11:33:36.048Z s.d. 2026-12-14T15:35:40.044Z,data/raw/log_crawling.csv
 IV.A,kata kunci mencapai batas 1.000,10,data/raw/log_crawling.csv
 IV.A,kata kunci tanpa hasil,jalan tol macet; tol padaleunyi; tol palikanci,data/raw/log_crawling.csv
-III.B,unggahan akun dikecualikan,57,data/interim/unggahan_akun_dikecualikan.csv
-Keterbatasan,akun meta.ai: unggahan / relevan,588 / 167,data/processed/sentimen_final.csv
-Keterbatasan,akun official.jmnusantara: unggahan / relevan,66 / 64,data/processed/sentimen_final.csv
-Keterbatasan,akun official.jmmetropolitan: unggahan / relevan,42 / 40,data/processed/sentimen_final.csv
-Keterbatasan,akun official.jsb_: unggahan / relevan,25 / 18,data/processed/sentimen_final.csv
-Keterbatasan,akun jasamarga_semarangsolo: unggahan / relevan,26 / 25,data/processed/sentimen_final.csv
+III.B,unggahan akun dikecualikan,826,data/interim/unggahan_akun_dikecualikan.csv
+Keterbatasan,akun meta.ai: unggahan / relevan,0 / 0,data/processed/sentimen_final.csv
+Keterbatasan,akun official.jmnusantara: unggahan / relevan,0 / 0,data/processed/sentimen_final.csv
+Keterbatasan,akun official.jmmetropolitan: unggahan / relevan,0 / 0,data/processed/sentimen_final.csv
+Keterbatasan,akun official.jsb_: unggahan / relevan,0 / 0,data/processed/sentimen_final.csv
+Keterbatasan,akun jasamarga_semarangsolo: unggahan / relevan,0 / 0,data/processed/sentimen_final.csv
 IV.B,relevansi: n / kesepakatan (%) / kappa,1000 / 90.2 / 0.803,data/anotasi/anotasi_A.xlsx + anotasi_B.xlsx
 IV.B,sentimen: n / kesepakatan (%) / kappa,397 / 92.4 / 0.870,data/anotasi/anotasi_A.xlsx + anotasi_B.xlsx
 III.C,kolom saran_model di lembar A / B,False / True,data/anotasi/anotasi_A.xlsx + anotasi_B.xlsx
@@ -23,32 +23,33 @@ IV.B,label akhir / relevan,1000 / 455,data/processed/label_final.csv
 IV.B,label relevan negatif,193,data/processed/label_final.csv
 IV.B,label relevan netral,219,data/processed/label_final.csv
 IV.B,label relevan positif,43,data/processed/label_final.csv
-IV.C,lipatan LinearSVC > IndoBERT (macro-F1),4 dari 5,outputs/tables/cv_sentimen_*.csv
-IV.C,macro-F1 per lipatan LinearSVC,0.620; 0.487; 0.696; 0.673; 0.596,outputs/tables/cv_sentimen_linearsvc.csv
-IV.C,macro-F1 per lipatan IndoBERT,0.602; 0.472; 0.667; 0.478; 0.668,outputs/tables/cv_sentimen_indobert.csv
-IV.C,ukuran lipatan sentimen,1: 91; 2: 91; 3: 91; 4: 91; 5: 91,data/processed/folds_sentimen.csv
-IV.C,porsi negatif data berlabel manusia (%),42.4,data/processed/sentimen_final.csv
-IV.C,porsi positif data berlabel manusia (%),9.5,data/processed/sentimen_final.csv
-IV.C,porsi negatif data berlabel model (%),49.4,data/processed/sentimen_final.csv
-IV.C,porsi positif data berlabel model (%),3.3,data/processed/sentimen_final.csv
-IV.F,relevan total / manusia / model,6067 / 455 / 5612,data/processed/sentimen_final.csv
-IV.F,relevan dengan sedikitnya satu aspek,3580,data/processed/sentimen_final.csv + config.json
-IV.F,pasangan unggahan-aspek,4197,data/processed/sentimen_final.csv + config.json
-IV.F,lalu lintas: n / negatif (%) / IK95,1454 / 44.8 / 42.3-47.4,data/processed/sentimen_final.csv + config.json
-IV.F,layanan petugas: n / negatif (%) / IK95,1003 / 22.6 / 20.1-25.3,data/processed/sentimen_final.csv + config.json
-IV.F,rest area: n / negatif (%) / IK95,578 / 53.3 / 49.2-57.3,data/processed/sentimen_final.csv + config.json
-IV.F,transaksi tol: n / negatif (%) / IK95,1162 / 51.5 / 48.6-54.3,data/processed/sentimen_final.csv + config.json
-IV.G,relevan yang menyebut ruas,3251,data/processed/sentimen_final.csv
+IV.C,lipatan LinearSVC > IndoBERT (macro-F1),2 dari 5,outputs/tables/cv_sentimen_*.csv
+IV.C,macro-F1 per lipatan LinearSVC,0.550; 0.661; 0.708; 0.561; 0.604,outputs/tables/cv_sentimen_linearsvc.csv
+IV.C,macro-F1 per lipatan IndoBERT,0.468; 0.627; 0.746; 0.564; 0.681,outputs/tables/cv_sentimen_indobert.csv
+IV.C,ukuran lipatan sentimen,1: 87; 2: 86; 3: 86; 4: 86; 5: 85,data/processed/folds_sentimen.csv
+IV.C,porsi negatif data berlabel manusia (%),44.9,data/processed/sentimen_final.csv
+IV.C,porsi positif data berlabel manusia (%),9.8,data/processed/sentimen_final.csv
+IV.C,porsi negatif data berlabel model (%),54.5,data/processed/sentimen_final.csv
+IV.C,porsi positif data berlabel model (%),3.5,data/processed/sentimen_final.csv
+IV.F,relevan total / manusia / model,5740 / 430 / 5310,data/processed/sentimen_final.csv
+IV.F,relevan dengan sedikitnya satu aspek,3393,data/processed/sentimen_final.csv + config.json
+IV.F,pasangan unggahan-aspek,3962,data/processed/sentimen_final.csv + config.json
+IV.F,lalu lintas: n / negatif (%) / IK95,1405 / 46.4 / 43.8-49.0,data/processed/sentimen_final.csv + config.json
+IV.F,layanan petugas: n / negatif (%) / IK95,925 / 25.6 / 22.9-28.5,data/processed/sentimen_final.csv + config.json
+IV.F,rest area: n / negatif (%) / IK95,530 / 58.7 / 54.4-62.8,data/processed/sentimen_final.csv + config.json
+IV.F,transaksi tol: n / negatif (%) / IK95,1102 / 56.2 / 53.2-59.1,data/processed/sentimen_final.csv + config.json
+IV.G,relevan yang menyebut ruas,3123,data/processed/sentimen_final.csv
 IV.G,ruas dibandingkan (n>=30),10,outputs/tables/rq2_sentimen_per_ruas.csv
-IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif / beraspek,381 / 105,data/processed/sentimen_final.csv + config.json
-IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung lalu lintas,88,data/processed/sentimen_final.csv + config.json
+IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif / beraspek,391 / 105,data/processed/sentimen_final.csv + config.json
+IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung lalu lintas,87,data/processed/sentimen_final.csv + config.json
 IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung rest area,19,data/processed/sentimen_final.csv + config.json
 IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung transaksi tol,6,data/processed/sentimen_final.csv + config.json
-IV.G,Jakarta-Tangerang: negatif / beraspek,432 / 155,data/processed/sentimen_final.csv + config.json
-IV.G,Jakarta-Tangerang: negatif menyinggung lalu lintas,138,data/processed/sentimen_final.csv + config.json
-IV.G,Jakarta-Tangerang: negatif menyinggung rest area,22,data/processed/sentimen_final.csv + config.json
-IV.G,Jakarta-Tangerang: negatif menyinggung layanan petugas,7,data/processed/sentimen_final.csv + config.json
-IV.G,Jakarta-Tangerang: negatif menyinggung transaksi tol,2,data/processed/sentimen_final.csv + config.json
+IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung layanan petugas,1,data/processed/sentimen_final.csv + config.json
+IV.G,JORR (Lingkar Luar Jakarta): negatif / beraspek,75 / 37,data/processed/sentimen_final.csv + config.json
+IV.G,JORR (Lingkar Luar Jakarta): negatif menyinggung lalu lintas,24,data/processed/sentimen_final.csv + config.json
+IV.G,JORR (Lingkar Luar Jakarta): negatif menyinggung transaksi tol,7,data/processed/sentimen_final.csv + config.json
+IV.G,JORR (Lingkar Luar Jakarta): negatif menyinggung rest area,5,data/processed/sentimen_final.csv + config.json
+IV.G,JORR (Lingkar Luar Jakarta): negatif menyinggung layanan petugas,3,data/processed/sentimen_final.csv + config.json
 IV.E,tinjau_pemetaan_aspek: baris terisi (aspek_koreksi),0 dari 200,data/anotasi/tinjau_pemetaan_aspek.xlsx
 IV.E,baca_ulang_aspek_prioritas: baris terisi (keluhan_layanan),0 dari 30,data/anotasi/baca_ulang_aspek_prioritas.xlsx
 IV.E,baca_ulang_ruas_teratas: baris terisi (keluhan_layanan),0 dari 30,data/anotasi/baca_ulang_ruas_teratas.xlsx
