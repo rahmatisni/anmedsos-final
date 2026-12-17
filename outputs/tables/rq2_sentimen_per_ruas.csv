@@ -1,26 +1,26 @@
 ruas,n_negatif,n_netral,n_positif,total,proporsi_negatif,ci95_bawah,ci95_atas,rasio_pos_neg,kategori,dibandingkan
-Jakarta-Tangerang,470,140,3,613,0.767,0.732,0.798,0.01,cenderung negatif,True
-Jakarta-Cikampek,735,277,16,1028,0.715,0.687,0.742,0.02,cenderung negatif,True
-JORR (Lingkar Luar Jakarta),72,42,1,115,0.626,0.535,0.709,0.01,cenderung negatif,True
-Jakarta-Cikampek II Elevated (MBZ),340,256,17,613,0.555,0.515,0.594,0.05,cenderung negatif,True
-Prof. Dr. Ir. Sedyatmo,36,67,1,104,0.346,0.262,0.442,0.03,cenderung negatif,True
-Purbaleunyi,247,467,5,719,0.344,0.31,0.379,0.02,cenderung negatif,True
-Jagorawi,38,107,1,146,0.26,0.196,0.337,0.03,cenderung negatif,True
-Pandaan-Malang,12,33,3,48,0.25,0.149,0.388,0.25,cenderung negatif,True
-Semarang-Solo,31,102,10,143,0.217,0.157,0.291,0.32,cenderung negatif,True
-Bali Mandara,9,41,46,96,0.094,0.05,0.169,5.11,tidak cenderung negatif,True
-Semarang Seksi A B C,16,11,0,27,0.593,0.407,0.755,0.0,cenderung negatif,False
-Palimanan-Kanci,4,3,0,7,0.571,0.25,0.842,0.0,cenderung negatif,False
-Gempol-Pandaan,1,1,0,2,0.5,0.095,0.905,0.0,cenderung negatif,False
-Ngawi-Kertosono,1,1,0,2,0.5,0.095,0.905,0.0,cenderung negatif,False
-Surabaya-Gempol,8,8,0,16,0.5,0.28,0.72,0.0,cenderung negatif,False
+Jakarta-Cikampek II Elevated (MBZ),381,95,6,482,0.79,0.752,0.824,0.02,cenderung negatif,True
+Jakarta-Tangerang,432,145,2,579,0.746,0.709,0.78,0.0,cenderung negatif,True
+JORR (Lingkar Luar Jakarta),68,32,3,103,0.66,0.564,0.744,0.04,cenderung negatif,True
+Jakarta-Cikampek,589,348,10,947,0.622,0.591,0.652,0.02,cenderung negatif,True
+Prof. Dr. Ir. Sedyatmo,48,61,4,113,0.425,0.338,0.517,0.08,cenderung negatif,True
+Pandaan-Malang,19,33,7,59,0.322,0.217,0.449,0.37,cenderung negatif,True
+Purbaleunyi,175,450,4,629,0.278,0.245,0.315,0.02,cenderung negatif,True
+Jagorawi,37,100,0,137,0.27,0.203,0.35,0.0,cenderung negatif,True
+Semarang-Solo,33,120,3,156,0.212,0.155,0.282,0.09,cenderung negatif,True
+Bali Mandara,15,48,98,161,0.093,0.057,0.148,6.53,tidak cenderung negatif,True
+Kunciran-Serpong,2,1,0,3,0.667,0.208,0.939,0.0,cenderung negatif,False
+Gempol-Pandaan,1,0,1,2,0.5,0.095,0.905,1.0,tidak cenderung negatif,False
+Palimanan-Kanci,2,2,0,4,0.5,0.15,0.85,0.0,cenderung negatif,False
+Semarang Seksi A B C,13,13,0,26,0.5,0.321,0.679,0.0,cenderung negatif,False
+Serpong-Cinere,3,4,0,7,0.429,0.158,0.75,0.0,cenderung negatif,False
 Gempol-Pasuruan,2,6,0,8,0.25,0.071,0.591,0.0,cenderung negatif,False
-Kunciran-Serpong,2,6,0,8,0.25,0.071,0.591,0.0,cenderung negatif,False
-Balikpapan-Samarinda,2,8,0,10,0.2,0.057,0.51,0.0,cenderung negatif,False
-Serpong-Cinere,2,8,0,10,0.2,0.057,0.51,0.0,cenderung negatif,False
-Cinere-Jagorawi,4,20,0,24,0.167,0.067,0.359,0.0,cenderung negatif,False
-Batang-Semarang,0,21,0,21,0.0,0.0,0.155,inf,tidak cenderung negatif,False
+Balikpapan-Samarinda,3,11,0,14,0.214,0.076,0.476,0.0,cenderung negatif,False
+Cinere-Jagorawi,4,15,0,19,0.211,0.085,0.433,0.0,cenderung negatif,False
+Surabaya-Gempol,3,12,0,15,0.2,0.07,0.452,0.0,cenderung negatif,False
+Batang-Semarang,1,5,0,6,0.167,0.03,0.564,0.0,cenderung negatif,False
 Belmera,0,6,0,6,0.0,0.0,0.39,inf,tidak cenderung negatif,False
 Manado-Bitung,0,3,0,3,0.0,0.0,0.561,inf,tidak cenderung negatif,False
 Medan-Kualanamu-Tebing Tinggi,0,3,0,3,0.0,0.0,0.561,inf,tidak cenderung negatif,False
+Ngawi-Kertosono,0,1,0,1,0.0,0.0,0.793,inf,tidak cenderung negatif,False
 Solo-Ngawi,0,1,0,1,0.0,0.0,0.793,inf,tidak cenderung negatif,False
