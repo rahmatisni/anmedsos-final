@@ -70,7 +70,7 @@ def simpan_gambar(fig, nama):
 
 
 def muat_env(path=None):
-    """Baca KUNCI=NILAI dari .env ke os.environ tanpa menimpa variabel yang sudah ada."""
+    """Baca KUNCI=NILAI dari .env ke os.environ; nilai di .env menang atas variabel sistem."""
     path = Path(path) if path else ROOT / ".env"
     if not path.exists():
         return
@@ -84,12 +84,39 @@ def muat_env(path=None):
         if len(nilai) >= 2 and nilai[0] == nilai[-1] and nilai[0] in "\"'":
             nilai = nilai[1:-1]
         if kunci and nilai:
-            os.environ.setdefault(kunci, nilai)
+            os.environ[kunci] = nilai
+
+
+_HF_TOKEN: dict = {}
 
 
 def hf_token():
-    """Token Hugging Face dari HF_TOKEN (atau HUGGINGFACE_HUB_TOKEN); None jika tidak diisi."""
-    return os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_HUB_TOKEN") or None
+    """Token Hugging Face yang sudah dicek sekali ke server.
+
+    Sumber: HF_TOKEN / HUGGINGFACE_HUB_TOKEN (dari .env atau sistem), lalu token `hf auth login`.
+    Jika server menolak token (kedaluwarsa/tidak valid), kembalikan False: unduhan berjalan tanpa token,
+    cukup untuk model publik seperti indobert-base-p1. None berarti tidak ada token sama sekali.
+    """
+    if "nilai" in _HF_TOKEN:
+        return _HF_TOKEN["nilai"]
+    token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_HUB_TOKEN") or None
+    try:
+        from huggingface_hub import get_token, whoami
+        token = token or get_token()
+        if token:
+            whoami(token=token)
+    except Exception as e:  # noqa: BLE001
+        pesan = str(e)
+        if token and ("401" in pesan or "expired" in pesan.lower() or "invalid" in pesan.lower()):
+            alasan = next((b.strip() for b in pesan.splitlines() if "expired" in b.lower()), "ditolak server (401)")
+            info(f"  Peringatan: token Hugging Face tidak dipakai: {alasan}. "
+                 "Model publik tetap diunduh tanpa token; perbarui HF_TOKEN di .env bila perlu.")
+            for k in ("HF_TOKEN", "HUGGINGFACE_HUB_TOKEN"):
+                os.environ.pop(k, None)
+            token = False
+        # galat lain (mis. offline): token tetap dipakai, unduhan akan memakai cache bila ada
+    _HF_TOKEN["nilai"] = token
+    return token
 
 
 def perangkat():
