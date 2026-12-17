@@ -1,6 +1,6 @@
 ,macro_f1,macro_f1,akurasi,akurasi,precision_macro,precision_macro,recall_macro,recall_macro
 ,mean,std,mean,std,mean,std,mean,std
 model,,,,,,,,
-TF-IDF-LinearSVC,0.614,0.082,0.708,0.057,0.677,0.104,0.602,0.079
-IndoBERT (fine-tune),0.577,0.097,0.738,0.058,0.696,0.214,0.577,0.071
-Pembanding kelas terbanyak,0.217,0.001,0.481,0.005,0.16,0.002,0.333,0.0
+IndoBERT (fine-tune),0.617,0.107,0.742,0.054,0.751,0.176,0.607,0.083
+TF-IDF-LinearSVC,0.617,0.067,0.705,0.06,0.659,0.097,0.603,0.058
+Pembanding kelas terbanyak,0.208,0.001,0.454,0.004,0.151,0.001,0.333,0.0
