@@ -1,6 +1,5 @@
 # --- Rahasia dan sesi login (jangan pernah di-commit) ---
 .env
-.threads-profile/
 
 # --- Dependensi dan lingkungan ---
 node_modules/
