@@ -1,6 +1,0 @@
-2026/12/14-18:26:38.933 33d4 Reusing MANIFEST C:\Users\JMTO\Downloads\threads-jm-main\threads-jm-main\.threads-profile\Default\Local Storage\leveldb/MANIFEST-000001
-2026/12/14-18:26:38.935 33d4 Recovering log #3
-2026/12/14-18:26:38.936 33d4 Reusing old log C:\Users\JMTO\Downloads\threads-jm-main\threads-jm-main\.threads-profile\Default\Local Storage\leveldb/000003.log 
-2026/12/14-20:18:39.567 33d4 Level-0 table #5: started
-2026/12/14-20:18:39.571 33d4 Level-0 table #5: 18538 bytes OK
-2026/12/14-20:18:39.573 33d4 Delete type=0 #3
