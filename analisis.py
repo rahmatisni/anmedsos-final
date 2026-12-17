@@ -767,6 +767,19 @@ def tahap_indobert():
 # 7 · Pemetaan aspek dan ruas, RQ1 dan RQ2
 # =============================================================================
 
+def tulis_lembar_manual(df, nama):
+    """Tulis lembar isian manual tanpa menimpa isian yang sudah ada; versi baru disimpan dengan akhiran _baru."""
+    path = ANOTASI / nama
+    if path.exists():
+        lama = pd.read_excel(path)
+        isian = [c for c in lama.columns if c in ("aspek_koreksi", "keluhan_layanan", "pokok_keluhan", "aspek")
+                 and c in df.columns and df[c].eq("").all()]
+        if any(lama[c].notna().any() for c in isian):
+            path = ANOTASI / nama.replace(".xlsx", "_baru.xlsx")
+            info(f"  {nama} sudah berisi isian manual; lembar baru disimpan sebagai {path.name}")
+    df.to_excel(path, index=False)
+
+
 def tahap_analisis():
     judul("7 · Pemetaan aspek dan ruas, RQ1 dan RQ2")
     import matplotlib.pyplot as plt
@@ -778,7 +791,7 @@ def tahap_analisis():
     rel["aspek"] = rel["text_clean"].fillna("").map(lambda t: gabung(pencocok.cari(t)))
     info(f"  Unggahan relevan tanpa aspek: {int((rel['aspek'] == '').sum())}")
     rel.sample(min(200, len(rel)), random_state=A["seed"])[["post_id", "text", "aspek"]] \
-        .assign(aspek_koreksi="").to_excel(ANOTASI / "tinjau_pemetaan_aspek.xlsx", index=False)
+        .assign(aspek_koreksi="").pipe(tulis_lembar_manual, "tinjau_pemetaan_aspek.xlsx")
 
     # ---- RQ1
     per_aspek = rel.assign(aspek=rel["aspek"].map(pecah)).explode("aspek").dropna(subset=["aspek"]).reset_index(drop=True)
@@ -812,7 +825,7 @@ def tahap_analisis():
     baca = per_aspek[(per_aspek["aspek"] == prioritas) & (per_aspek["sentimen"] == "negatif")]
     baca.sample(min(A["n_baca_ulang"], len(baca)), random_state=A["seed"])[
         ["post_id", "post_url", "text", "ruas", "sumber_label"]] \
-        .assign(keluhan_layanan="", pokok_keluhan="").to_excel(ANOTASI / "baca_ulang_aspek_prioritas.xlsx", index=False)
+        .assign(keluhan_layanan="", pokok_keluhan="").pipe(tulis_lembar_manual, "baca_ulang_aspek_prioritas.xlsx")
     info(f"  Aspek dengan proporsi negatif tertinggi: {prioritas}")
 
     # ---- RQ2
@@ -858,7 +871,7 @@ def tahap_analisis():
     info(rinci.to_string())
     br = per_ruas[(per_ruas["ruas"] == teratas) & (per_ruas["sentimen"] == "negatif")]
     br.sample(min(A["n_baca_ulang"], len(br)), random_state=A["seed"])[["post_id", "post_url", "text", "sumber_label"]] \
-        .assign(keluhan_layanan="", aspek="").to_excel(ANOTASI / "baca_ulang_ruas_teratas.xlsx", index=False)
+        .assign(keluhan_layanan="", aspek="").pipe(tulis_lembar_manual, "baca_ulang_ruas_teratas.xlsx")
     info("  Unggahan negatif untuk dibaca ulang -> data/anotasi/baca_ulang_*.xlsx")
 
 

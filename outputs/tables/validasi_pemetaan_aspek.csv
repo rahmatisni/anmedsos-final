@@ -1,0 +1,5 @@
+aspek,tp,terpetakan,seharusnya,precision,recall,f1
+transaksi tol,35,38,43,0.921,0.814,0.864
+lalu lintas,35,39,117,0.897,0.299,0.449
+rest area,14,22,15,0.636,0.933,0.757
+layanan petugas,29,37,37,0.784,0.784,0.784
