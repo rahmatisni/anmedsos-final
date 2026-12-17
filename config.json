@@ -14,6 +14,7 @@
     "bahasa_dipertahankan": ["id"],
     "n_anotasi": 1000,
     "seed": 42,
+    "seed_validasi_aspek": 2027,
     "tampilkan_saran": true,
     "model_saran": "mdhugol/indonesia-bert-sentiment-classification",
     "peta_label_saran": {
@@ -106,10 +107,11 @@
     "Kunciran-Serpong": ["kunciran serpong"]
   },
   "aspek_layanan": {
-    "transaksi tol": ["tarif", "saldo", "kartu", "e toll", "etoll"],
-    "lalu lintas": ["kemacetan", "macet", "lajur", "kecelakaan", "perbaikan jalan"],
-    "rest area": ["rest area", "toilet"],
-    "layanan petugas": ["petugas", "derek", "patroli", "call center"]
+    "transaksi tol": ["tarif", "saldo", "kartu", "e toll", "etoll", "emoney", "e money", "flazz", "brizzi", "tapcash", "top up", "topup", "isi ulang", "gerbang tol", "gardu", "gto", "bayar tol", "pembayaran", "mlff", "nirsentuh", "palang"],
+    "lalu lintas": ["kemacetan", "macet", "macetnya", "kepadatan", "padat merayap", "merayap", "tersendat", "lajur", "lalu lintas", "lalin", "arus balik", "arus mudik", "lancar", "kecelakaan", "laka", "lakalantas", "laka lantas", "tabrakan", "bertabrakan", "menabrak", "ditabrak", "beruntun", "terguling", "terbalik", "contraflow", "contra flow", "one way", "oneway", "ganjil genap"],
+    "rest area": ["rest area", "restarea", "rest areanya", "toilet", "toiletnya", "wc", "kamar mandi", "mushola", "musala", "musholla", "spbu", "pom bensin", "spklu", "tempat istirahat"],
+    "layanan petugas": ["petugas", "petugasnya", "derek", "mobil derek", "towing", "patroli", "pjr", "call center", "14080", "ambulans", "ambulance", "evakuasi", "dievakuasi", "rescue"],
+    "kondisi jalan": ["bergelombang", "gelombang", "gelombangnya", "berlubang", "lubang", "lobang", "jalan rusak", "jalannya rusak", "jalanan rusak", "aspal", "aspalnya", "pengaspalan", "perkerasan", "rekonstruksi", "preservasi", "pemeliharaan jalan", "perbaikan jalan", "tidak rata", "ajrut", "amblas", "ambles", "retak", "keriting", "gajlukan", "jedug", "sambungan jalan", "sambungan tol", "sambungannya", "sambungan nya", "mulus"]
   },
   "slang": {
     "gak": "tidak",

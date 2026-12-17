@@ -1,5 +1,6 @@
 aspek,negatif,netral,positif,total
-lalu lintas,87,36,0,123
-rest area,19,2,4,25
-transaksi tol,6,1,0,7
-layanan petugas,1,8,0,9
+lalu lintas,95,46,1,142
+kondisi jalan,36,6,0,42
+rest area,29,2,4,35
+transaksi tol,10,2,0,12
+layanan petugas,2,10,0,12

@@ -790,7 +790,10 @@ def tahap_analisis():
     pencocok = PencocokAspek(CFG["aspek_layanan"])
     rel["aspek"] = rel["text_clean"].fillna("").map(lambda t: gabung(pencocok.cari(t)))
     info(f"  Unggahan relevan tanpa aspek: {int((rel['aspek'] == '').sum())}")
-    rel.sample(min(200, len(rel)), random_state=A["seed"])[["post_id", "text", "aspek"]] \
+    # Sampel validasi v2: seed terpisah dari seed global dan tidak memuat unggahan sampel v1
+    v1 = ANOTASI / "tinjau_pemetaan_aspek_v1.xlsx"
+    sudah = set(pd.read_excel(v1, dtype={"post_id": str})["post_id"]) if v1.exists() else set()
+    rel[~rel["post_id"].isin(sudah)].sample(min(200, len(rel)), random_state=A.get("seed_validasi_aspek", A["seed"]))[["post_id", "text", "aspek"]] \
         .assign(aspek_koreksi="").pipe(tulis_lembar_manual, "tinjau_pemetaan_aspek.xlsx")
 
     # ---- RQ1
