@@ -67,7 +67,15 @@
   ],
   "akun_dikecualikan": {
     "official.jasamarga": "akun resmi operator",
-    "jasamargatollroadoperator": "akun resmi operator"
+    "jasamargatollroadoperator": "akun resmi operator",
+    "official.jmnusantara": "akun resmi anak usaha operator",
+    "official.jmmetropolitan": "akun resmi anak usaha operator",
+    "official.jsb_": "akun resmi anak usaha operator",
+    "jasamarga_semarangsolo": "akun resmi anak usaha operator",
+    "jasamargabalitol_official": "akun resmi anak usaha operator",
+    "upz_jasamarga": "akun unit internal operator",
+    "hutamakaryatollroad": "akun resmi operator jalan tol lain",
+    "meta.ai": "balasan otomatis AI (bukan pengguna)"
   },
   "ruas_tol": {
     "Jakarta-Cikampek": ["jakarta cikampek", "japek", "tol cikampek"],
