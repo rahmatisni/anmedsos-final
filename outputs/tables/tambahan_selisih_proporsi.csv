@@ -1,0 +1,10 @@
+tingkat,a,b,neg_a,n_a,neg_b,n_b,selisih_poin,ik95_bawah,ik95_atas,berbeda,irisan_unggahan
+aspek,kondisi jalan,rest area,175,263,317,589,12.7,5.6,19.5,True,12
+aspek,rest area,transaksi tol,317,589,641,1314,5.0,0.2,9.9,True,39
+aspek,transaksi tol,lalu lintas,641,1314,741,1798,7.6,4.0,11.1,True,186
+aspek,lalu lintas,layanan petugas,741,1798,260,1011,15.5,11.9,19.0,True,418
+ruas,Jakarta-Cikampek II Elevated (MBZ),JORR (Lingkar Luar Jakarta),384,535,62,99,9.1,-0.6,19.6,False,12
+ruas,Jakarta-Cikampek II Elevated (MBZ),Jakarta-Tangerang,384,535,311,502,9.8,4.1,15.5,True,3
+ruas,JORR (Lingkar Luar Jakarta),Jakarta-Tangerang,62,99,311,502,0.7,-10.0,10.6,False,13
+ruas,Jakarta-Tangerang,Jakarta-Cikampek,311,502,569,944,1.7,-3.6,6.9,False,13
+ruas,JORR (Lingkar Luar Jakarta),Jakarta-Cikampek,62,99,569,944,2.4,-8.0,11.8,False,25

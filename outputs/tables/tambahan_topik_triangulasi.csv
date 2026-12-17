@@ -1,0 +1,8 @@
+topik,kata_utama,n,n_relevan,persen_relevan,persen_negatif_relevan,persen_relevan_beraspek,aspek_teratas,ruas_teratas
+T0,,174,64,36.8,40.6,78.1,layanan petugas 22; rest area 19; lalu lintas 17,Jakarta-Cikampek 5; Purbaleunyi 5; JORR (Lingkar Luar Jakarta) 3
+T1,"tidak, kalau, mbz, lewat, banget, mau, aku, semarang, jadi, jam",3889,2587,66.5,71.0,52.0,lalu lintas 514; transaksi tol 487; layanan petugas 265,Jakarta-Cikampek 546; Jakarta-Cikampek II Elevated (MBZ) 441; Purbaleunyi 167
+T2,"sama, dekat, menit, rumah, luas, kamar, lantai, tanah, akses, harga",2037,25,1.2,44.0,44.0,transaksi tol 6; lalu lintas 3; layanan petugas 1,Jakarta-Cikampek 6; JORR (Lingkar Luar Jakarta) 4; Prof. Dr. Ir. Sedyatmo 4
+T3,"bali, mandara, nusa, pantai, menit, laut, sunset, ngurah, rai, are",589,209,35.5,45.0,18.7,transaksi tol 16; lalu lintas 11; layanan petugas 11,Bali Mandara 197
+T4,"jakarta, arah, kecelakaan, cipularang, tangerang, truk, terjadi, petugas, kendaraan, macet",2555,2051,80.3,26.0,71.8,lalu lintas 1138; layanan petugas 577; transaksi tol 135,Purbaleunyi 446; Jakarta-Tangerang 386; Jakarta-Cikampek 340
+T5,"rest, area, ingat, karmapembunuhankm, biadab, ditembak, oknum, polri, mati, hancurkan",1159,355,30.6,49.9,97.7,rest area 339; lalu lintas 32; layanan petugas 24,Purbaleunyi 27; Jakarta-Cikampek 24; Jakarta-Tangerang 11
+T6,"saldo, toll, kartu, isi, tidak, masuk, gerbang, cukup, cek, top",1102,705,64.0,60.1,95.3,transaksi tol 645; layanan petugas 111; lalu lintas 83,Jakarta-Cikampek 22; Purbaleunyi 7; Prof. Dr. Ir. Sedyatmo 4

@@ -208,6 +208,23 @@ def _pola(frasa: str) -> str:
     return r"(?<![a-z0-9])" + r"\s+".join(map(re.escape, teks_dasar(frasa).split())) + r"(?![a-z0-9])"
 
 
+_POLA_RUAS = None
+
+
+def samarkan_ruas(teks: str) -> str:
+    """Hapus nama ruas dan nama tempat penyusunnya agar model tidak memakai identitas ruas sebagai petunjuk sentimen."""
+    global _POLA_RUAS
+    if not A.get("samarkan_ruas_untuk_model", False):
+        return teks
+    if _POLA_RUAS is None:
+        umum = {"tol", "jalan", "dalam", "kota", "luar", "ring", "road", "outer", "elevated", "seksi"}
+        frasa = {teks_dasar(a) for v in CFG["ruas_tol"].values() for a in v if a.strip()}
+        kata = {w for f in frasa for w in f.split() if len(w) > 2 and w not in umum}
+        alt = sorted(frasa | kata, key=len, reverse=True)
+        _POLA_RUAS = re.compile(r"(?<![a-z0-9])(" + "|".join(r"\s+".join(map(re.escape, x.split())) for x in alt) + r")(?![a-z0-9])")
+    return RE_SPACE.sub(" ", _POLA_RUAS.sub(" ", str(teks))).strip()
+
+
 class PencocokRuas:
     """Alias dicocokkan dari yang terpanjang; bagian yang cocok ditutup agar alias pendek tidak ikut cocok."""
 
@@ -324,10 +341,10 @@ def tahap_bersihkan():
     mask = df["username"].str.lower().isin(dikecualikan)
     df[mask].to_csv(INTERIM / "unggahan_akun_dikecualikan.csv", index=False)
     df = df[~mask].copy()
-    ringkas.append(("Setelah akun berita dan akun resmi dipisahkan", len(df)))
+    ringkas.append(("Setelah akun resmi operator dan akun otomatis dipisahkan", len(df)))
     akun_top = df["username"].value_counts().head(30).rename_axis("username").reset_index(name="jumlah_unggahan")
     simpan_tabel(akun_top, "akun_paling_aktif.csv")
-    info("  Periksa akun_paling_aktif.csv; tambahkan akun berita/resmi lain ke config.json lalu jalankan ulang.")
+    info("  Periksa akun_paling_aktif.csv; tambahkan akun resmi operator atau akun otomatis lain ke config.json lalu jalankan ulang.")
 
     pencocok = PencocokRuas(CFG["ruas_tol"])
     df["ruas"] = df["text"].map(lambda t: gabung(pencocok.cari(t)))
@@ -611,6 +628,7 @@ def tahap_klasifikasi():
     data = pd.read_csv(INTERIM / "threads_bersih.csv", dtype=DTYPE_ID)
     label = pd.read_csv(PROCESSED / "label_final.csv", dtype={"post_id": str})
     berlabel = data.merge(label, on="post_id")
+    berlabel["text_model"] = berlabel["text_clean"].fillna("").map(samarkan_ruas)
     info(f"  {len(berlabel)} unggahan berlabel, {int(berlabel['relevan'].sum())} relevan")
 
     def pipa():
@@ -642,13 +660,13 @@ def tahap_klasifikasi():
         return cv, oof, lip
 
     info("  Relevansi:")
-    cv_rel, _, _ = evaluasi(berlabel["text_clean"], berlabel["relevan"].astype(str), berlabel["conversation_id"],
+    cv_rel, _, _ = evaluasi(berlabel["text_model"], berlabel["relevan"].astype(str), berlabel["conversation_id"],
                             "relevansi")
     simpan_tabel(cv_rel, "cv_relevansi_linearsvc.csv")
 
     info("  Sentimen:")
     rel = berlabel[berlabel["relevan"] == 1].reset_index(drop=True)
-    cv_sen, oof, lip = evaluasi(rel["text_clean"], rel["sentimen"], rel["conversation_id"], "sentimen")
+    cv_sen, oof, lip = evaluasi(rel["text_model"], rel["sentimen"], rel["conversation_id"], "sentimen")
     simpan_tabel(cv_sen, "cv_sentimen_linearsvc.csv")
     pd.DataFrame({"post_id": rel["post_id"], "fold": lip}).to_csv(PROCESSED / "folds_sentimen.csv", index=False)
     info(classification_report(rel["sentimen"], oof, digits=3))
@@ -663,18 +681,18 @@ def tahap_klasifikasi():
     simpan_gambar(fig, "matriks_kesalahan_linearsvc.png")
 
     info("  Model akhir dan label untuk unggahan yang belum dilabeli:")
-    m_rel = grid().fit(np.asarray(berlabel["text_clean"]), berlabel["relevan"].astype(str).values,
+    m_rel = grid().fit(np.asarray(berlabel["text_model"]), berlabel["relevan"].astype(str).values,
                        groups=berlabel["conversation_id"].values).best_estimator_
-    m_sen = grid().fit(np.asarray(rel["text_clean"]), rel["sentimen"].values,
+    m_sen = grid().fit(np.asarray(rel["text_model"]), rel["sentimen"].values,
                        groups=rel["conversation_id"].values).best_estimator_
     hasil = data.merge(label, on="post_id", how="left")
     hasil["sumber_label"] = np.where(hasil["relevan"].notna(), "manusia", "model")
     belum = hasil["relevan"].isna()
     if belum.any():
-        hasil.loc[belum, "relevan"] = m_rel.predict(hasil.loc[belum, "text_clean"]).astype(int)
+        hasil.loc[belum, "relevan"] = m_rel.predict(hasil.loc[belum, "text_clean"].fillna("").map(samarkan_ruas)).astype(int)
         perlu = belum & (hasil["relevan"] == 1)
         if perlu.any():
-            hasil.loc[perlu, "sentimen"] = m_sen.predict(hasil.loc[perlu, "text_clean"])
+            hasil.loc[perlu, "sentimen"] = m_sen.predict(hasil.loc[perlu, "text_clean"].fillna("").map(samarkan_ruas))
     hasil["relevan"] = hasil["relevan"].astype(int)
     hasil.to_csv(PROCESSED / "sentimen_final.csv", index=False)
     info(pd.crosstab(hasil["sumber_label"], hasil["sentimen"].fillna("tidak relevan"), margins=True).to_string())
@@ -700,7 +718,7 @@ def tahap_indobert():
     label = pd.read_csv(PROCESSED / "label_final.csv", dtype={"post_id": str})
     folds = pd.read_csv(PROCESSED / "folds_sentimen.csv", dtype={"post_id": str})
     rel = data.merge(label[label["relevan"] == 1], on="post_id").merge(folds, on="post_id").reset_index(drop=True)
-    rel["teks"] = rel["text"].astype(str).map(teks_dasar)
+    rel["teks"] = rel["text"].astype(str).map(teks_dasar).map(samarkan_ruas)
     lab2id = {l: i for i, l in enumerate(LABEL_SENTIMEN)}
     rel["y"] = rel["sentimen"].map(lab2id)
     tok = AutoTokenizer.from_pretrained(A["model_indobert"], token=hf_token())

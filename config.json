@@ -15,6 +15,7 @@
     "n_anotasi": 1000,
     "seed": 42,
     "seed_validasi_aspek": 2027,
+    "samarkan_ruas_untuk_model": true,
     "tampilkan_saran": true,
     "model_saran": "mdhugol/indonesia-bert-sentiment-classification",
     "peta_label_saran": {

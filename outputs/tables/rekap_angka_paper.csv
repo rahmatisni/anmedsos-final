@@ -24,32 +24,35 @@ IV.B,label relevan negatif,193,data/processed/label_final.csv
 IV.B,label relevan netral,219,data/processed/label_final.csv
 IV.B,label relevan positif,43,data/processed/label_final.csv
 IV.C,lipatan LinearSVC > IndoBERT (macro-F1),2 dari 5,outputs/tables/cv_sentimen_*.csv
-IV.C,macro-F1 per lipatan LinearSVC,0.550; 0.661; 0.708; 0.561; 0.604,outputs/tables/cv_sentimen_linearsvc.csv
+IV.C,macro-F1 per lipatan LinearSVC,0.558; 0.545; 0.601; 0.656; 0.631,outputs/tables/cv_sentimen_linearsvc.csv
 IV.C,macro-F1 per lipatan IndoBERT,0.468; 0.627; 0.746; 0.564; 0.681,outputs/tables/cv_sentimen_indobert.csv
-IV.C,ukuran lipatan sentimen,1: 87; 2: 86; 3: 86; 4: 86; 5: 85,data/processed/folds_sentimen.csv
+IV.C,ukuran lipatan sentimen,1: 87; 2: 87; 3: 86; 4: 84; 5: 86,data/processed/folds_sentimen.csv
 IV.C,porsi negatif data berlabel manusia (%),44.9,data/processed/sentimen_final.csv
 IV.C,porsi positif data berlabel manusia (%),9.8,data/processed/sentimen_final.csv
-IV.C,porsi negatif data berlabel model (%),54.5,data/processed/sentimen_final.csv
-IV.C,porsi positif data berlabel model (%),3.5,data/processed/sentimen_final.csv
-IV.F,relevan total / manusia / model,5740 / 430 / 5310,data/processed/sentimen_final.csv
-IV.F,relevan dengan sedikitnya satu aspek,3393,data/processed/sentimen_final.csv + config.json
-IV.F,pasangan unggahan-aspek,3962,data/processed/sentimen_final.csv + config.json
-IV.F,lalu lintas: n / negatif (%) / IK95,1405 / 46.4 / 43.8-49.0,data/processed/sentimen_final.csv + config.json
-IV.F,layanan petugas: n / negatif (%) / IK95,925 / 25.6 / 22.9-28.5,data/processed/sentimen_final.csv + config.json
-IV.F,rest area: n / negatif (%) / IK95,530 / 58.7 / 54.4-62.8,data/processed/sentimen_final.csv + config.json
-IV.F,transaksi tol: n / negatif (%) / IK95,1102 / 56.2 / 53.2-59.1,data/processed/sentimen_final.csv + config.json
-IV.G,relevan yang menyebut ruas,3123,data/processed/sentimen_final.csv
+IV.C,porsi negatif data berlabel model (%),52.3,data/processed/sentimen_final.csv
+IV.C,porsi positif data berlabel model (%),4.6,data/processed/sentimen_final.csv
+IV.F,relevan total / manusia / model,6013 / 430 / 5583,data/processed/sentimen_final.csv
+IV.F,relevan dengan sedikitnya satu aspek,3937,data/processed/sentimen_final.csv + config.json
+IV.F,pasangan unggahan-aspek,4975,data/processed/sentimen_final.csv + config.json
+IV.F,kondisi jalan: n / negatif (%) / IK95,263 / 66.5 / 60.6-72.0,data/processed/sentimen_final.csv + config.json
+IV.F,lalu lintas: n / negatif (%) / IK95,1798 / 41.2 / 39.0-43.5,data/processed/sentimen_final.csv + config.json
+IV.F,layanan petugas: n / negatif (%) / IK95,1011 / 25.7 / 23.1-28.5,data/processed/sentimen_final.csv + config.json
+IV.F,rest area: n / negatif (%) / IK95,589 / 53.8 / 49.8-57.8,data/processed/sentimen_final.csv + config.json
+IV.F,transaksi tol: n / negatif (%) / IK95,1314 / 48.8 / 46.1-51.5,data/processed/sentimen_final.csv + config.json
+IV.G,relevan yang menyebut ruas,3283,data/processed/sentimen_final.csv
 IV.G,ruas dibandingkan (n>=30),10,outputs/tables/rq2_sentimen_per_ruas.csv
-IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif / beraspek,391 / 105,data/processed/sentimen_final.csv + config.json
-IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung lalu lintas,87,data/processed/sentimen_final.csv + config.json
-IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung rest area,19,data/processed/sentimen_final.csv + config.json
-IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung transaksi tol,6,data/processed/sentimen_final.csv + config.json
-IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung layanan petugas,1,data/processed/sentimen_final.csv + config.json
-IV.G,JORR (Lingkar Luar Jakarta): negatif / beraspek,75 / 37,data/processed/sentimen_final.csv + config.json
-IV.G,JORR (Lingkar Luar Jakarta): negatif menyinggung lalu lintas,24,data/processed/sentimen_final.csv + config.json
+IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif / beraspek,384 / 142,data/processed/sentimen_final.csv + config.json
+IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung lalu lintas,88,data/processed/sentimen_final.csv + config.json
+IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung kondisi jalan,35,data/processed/sentimen_final.csv + config.json
+IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung rest area,28,data/processed/sentimen_final.csv + config.json
+IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung transaksi tol,7,data/processed/sentimen_final.csv + config.json
+IV.G,Jakarta-Cikampek II Elevated (MBZ): negatif menyinggung layanan petugas,2,data/processed/sentimen_final.csv + config.json
+IV.G,JORR (Lingkar Luar Jakarta): negatif / beraspek,62 / 32,data/processed/sentimen_final.csv + config.json
+IV.G,JORR (Lingkar Luar Jakarta): negatif menyinggung lalu lintas,22,data/processed/sentimen_final.csv + config.json
 IV.G,JORR (Lingkar Luar Jakarta): negatif menyinggung transaksi tol,7,data/processed/sentimen_final.csv + config.json
-IV.G,JORR (Lingkar Luar Jakarta): negatif menyinggung rest area,5,data/processed/sentimen_final.csv + config.json
-IV.G,JORR (Lingkar Luar Jakarta): negatif menyinggung layanan petugas,3,data/processed/sentimen_final.csv + config.json
-IV.E,tinjau_pemetaan_aspek: baris terisi (aspek_koreksi),0 dari 200,data/anotasi/tinjau_pemetaan_aspek.xlsx
-IV.E,baca_ulang_aspek_prioritas: baris terisi (keluhan_layanan),0 dari 30,data/anotasi/baca_ulang_aspek_prioritas.xlsx
-IV.E,baca_ulang_ruas_teratas: baris terisi (keluhan_layanan),0 dari 30,data/anotasi/baca_ulang_ruas_teratas.xlsx
+IV.G,JORR (Lingkar Luar Jakarta): negatif menyinggung kondisi jalan,5,data/processed/sentimen_final.csv + config.json
+IV.G,JORR (Lingkar Luar Jakarta): negatif menyinggung layanan petugas,4,data/processed/sentimen_final.csv + config.json
+IV.G,JORR (Lingkar Luar Jakarta): negatif menyinggung rest area,2,data/processed/sentimen_final.csv + config.json
+IV.E,tinjau_pemetaan_aspek: baris terisi (aspek_koreksi),200 dari 200,data/anotasi/tinjau_pemetaan_aspek.xlsx
+IV.E,baca_ulang_aspek_prioritas: baris terisi (keluhan_layanan),30 dari 30,data/anotasi/baca_ulang_aspek_prioritas.xlsx
+IV.E,baca_ulang_ruas_teratas: baris terisi (keluhan_layanan),30 dari 30,data/anotasi/baca_ulang_ruas_teratas.xlsx
